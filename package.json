@@ -9,7 +9,14 @@
     "type": "git",
     "url": "git+https://github.com/nilbuild/page-mascot.git"
   },
-  "keywords": ["mascot", "avatar", "react", "cursor", "sprite", "portfolio"],
+  "keywords": [
+    "mascot",
+    "avatar",
+    "react",
+    "cursor",
+    "sprite",
+    "portfolio"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -19,15 +26,21 @@
     }
   },
   "types": "./dist/index.d.ts",
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "dev": "vite",
-    "sync:skill": "cp src/mascot.tsx skills/page-mascot/mascot.tsx",
-    "check:skill": "diff -q src/mascot.tsx skills/page-mascot/mascot.tsx",
+    "sync:skill": "node --input-type=module -e \"import fs from 'node:fs'; fs.copyFileSync('src/mascot.tsx', 'skills/page-mascot/mascot.tsx')\"",
+    "check:skill": "node --input-type=module -e \"import fs from 'node:fs'; if (!fs.readFileSync('src/mascot.tsx').equals(fs.readFileSync('skills/page-mascot/mascot.tsx'))) { console.error('skills/page-mascot/mascot.tsx is out of sync with src/mascot.tsx'); process.exit(1); }\"",
     "build": "tsc -p tsconfig.build.json && npm run sync:skill",
     "build:site": "npm run check:skill && npm run typecheck && vite build",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "oxlint",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "preview": "vite preview",
     "deploy": "npm run build:site && wrangler deploy",
     "prepack": "npm run build"
@@ -37,16 +50,19 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
+    "jsdom": "^31.2.0",
     "oxlint": "^1.79.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.2",
-    "vite": "^8.2.2"
+    "vite": "^8.2.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=20"
